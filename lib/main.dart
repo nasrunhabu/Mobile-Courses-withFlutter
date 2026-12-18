@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/apps/themes/colors.dart';
 import 'package:flutter_app/apps/pages/login_pages.dart';
+import 'package:flutter_app/apps/pages/bottom_navbar.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,7 +19,8 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
         fontFamily: 'Roboto',
       ),
-      home: LoginPages(),
+      routes: {'/home': (context) => const BottomNavbar()},
+      home: const LoginPages(),
     );
   }
 }

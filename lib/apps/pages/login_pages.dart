@@ -9,10 +9,16 @@ class LoginPages extends StatefulWidget {
 }
 
 class _LoginPagesState extends State<LoginPages> {
-  final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +75,6 @@ class _LoginPagesState extends State<LoginPages> {
                         child: ConstrainedBox(
                           constraints: BoxConstraints(maxWidth: 440),
                           child: Form(
-                            key: _formKey,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -114,17 +119,32 @@ class _LoginPagesState extends State<LoginPages> {
                                 TextFormField(
                                   controller: _passwordController,
                                   obscureText: _obscurePassword,
-                                  textInputAction: TextInputAction.next,
+                                  textInputAction: TextInputAction.done,
                                   autofillHints: [AutofillHints.password],
                                   decoration: InputDecoration(
                                     hint: Text("Masukkan kata sandi"),
                                     icon: Icon(Icons.lock_outline_rounded),
+                                    suffixIcon: IconButton(
+                                      tooltip: _obscurePassword
+                                          ? 'Tampilkan kata sandi'
+                                          : 'Sembunyikan kata sandi',
+                                      onPressed: () {
+                                        setState(() {
+                                          _obscurePassword = !_obscurePassword;
+                                        });
+                                      },
+                                      icon: Icon(
+                                        _obscurePassword
+                                            ? Icons.visibility_outlined
+                                            : Icons.visibility_off_outlined,
+                                      ),
+                                    ),
                                   ),
                                 ),
                                 SizedBox(height: 12),
                                 // label lupa password
                                 Align(
-                                  alignment: AlignmentGeometry.centerRight,
+                                  alignment: Alignment.centerRight,
                                   child: TextButton(
                                     onPressed: () {},
                                     child: Text("Lupa kata sandi?"),
@@ -135,7 +155,8 @@ class _LoginPagesState extends State<LoginPages> {
                                 SizedBox(
                                   height: 54,
                                   child: FilledButton(
-                                    onPressed: () {},
+                                    onPressed: () =>
+                                        Navigator.pushNamed(context, '/home'),
                                     style: FilledButton.styleFrom(
                                       backgroundColor: kPrimary,
                                       foregroundColor: kWhite,
@@ -158,9 +179,9 @@ class _LoginPagesState extends State<LoginPages> {
                                   children: [
                                     Text("Belum punya akun?"),
                                     TextButton(
-                                      onPressed: () {}, 
-                                      child: Text("Daftar")
-                                      ),
+                                      onPressed: () {},
+                                      child: Text("Daftar"),
+                                    ),
                                   ],
                                 ),
                               ],
